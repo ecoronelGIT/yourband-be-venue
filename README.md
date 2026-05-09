@@ -1,15 +1,15 @@
 # yourband-be-venue
 
-Microservicio de lugares (venues) para la plataforma **YourBand** — red social para músicos.
+Venue management microservice for the **YourBand** platform — a social network for musicians.
 
-## ¿Qué hace?
+## What does it do?
 
-- CRUD de venues (bares, teatros, estadios, estudios de grabación, etc.)
-- Búsqueda por proximidad geográfica usando la fórmula de Haversine
-- Sistema de reseñas con calificación (1-5 estrellas)
-- Calificación promedio calculada automáticamente (una reseña por usuario por venue)
+- Full CRUD for venues (bars, theaters, stadiums, recording studios, etc.)
+- Proximity-based search using the **Haversine formula**
+- Review system with star ratings (1–5)
+- Average rating calculated automatically (one review per user per venue)
 
-## Arquitectura general
+## Architecture
 
 ```mermaid
 graph TD
@@ -18,46 +18,46 @@ graph TD
     VENUE --> DB[(PostgreSQL<br/>:5438)]
 ```
 
-## Búsqueda por proximidad
+## Proximity Search
 
-La búsqueda usa la **fórmula de Haversine** directamente en SQL para calcular la distancia entre dos puntos geográficos y ordenar los resultados por cercanía.
+The search uses the **Haversine formula** directly in SQL to calculate the distance between two geographic points and sort results by proximity.
 
 ```mermaid
 graph LR
     FE -->|lat, lon, radiusKm| VENUE
-    VENUE -->|Haversine SQL| DB
-    DB -->|venues ordenados por distancia| VENUE
-    VENUE -->|VenueResponse + distancia| FE
+    VENUE -->|Haversine native SQL| DB
+    DB -->|venues sorted by distance| VENUE
+    VENUE -->|VenueResponse + distance| FE
 ```
 
-## Tecnologías
+## Tech Stack
 
-| Tecnología | Uso |
+| Technology | Purpose |
 |---|---|
-| Java 21 | Lenguaje |
-| Spring Boot 3.3.5 | Framework principal |
-| Spring MVC | API REST |
-| Spring Data JPA | Persistencia |
-| PostgreSQL 16 | Base de datos (puerto 5438) |
-| Haversine (SQL nativo) | Cálculo de distancia geográfica |
-| Lombok | Reducción de boilerplate |
+| Java 21 | Language |
+| Spring Boot 3.3.5 | Main framework |
+| Spring MVC | REST API |
+| Spring Data JPA | Persistence |
+| PostgreSQL 16 | Database (port 5438) |
+| Haversine (native SQL) | Geographic distance calculation |
+| Lombok | Boilerplate reduction |
 | Maven | Build tool |
 
-## Endpoints principales
+## Main Endpoints
 
-| Método | Ruta | Descripción |
+| Method | Path | Description |
 |---|---|---|
-| `POST` | `/v1/venues` | Crear venue |
-| `GET` | `/v1/venues/{id}` | Obtener venue por ID |
-| `PUT` | `/v1/venues/{id}` | Editar venue |
-| `DELETE` | `/v1/venues/{id}` | Eliminar venue |
-| `GET` | `/v1/venues/nearby?lat=&lon=&radius=` | Buscar venues cercanos |
-| `POST` | `/v1/venues/{id}/reviews` | Agregar o actualizar reseña |
-| `GET` | `/v1/venues/{id}/reviews` | Listar reseñas |
+| `POST` | `/v1/venues` | Create a venue |
+| `GET` | `/v1/venues/{id}` | Get venue by ID |
+| `PUT` | `/v1/venues/{id}` | Update a venue |
+| `DELETE` | `/v1/venues/{id}` | Delete a venue |
+| `GET` | `/v1/venues/nearby?lat=&lon=&radius=` | Search nearby venues |
+| `POST` | `/v1/venues/{id}/reviews` | Add or update a review |
+| `GET` | `/v1/venues/{id}/reviews` | List reviews |
 
-> Todos los endpoints requieren el header `X-User-Id` (inyectado por el gateway).
+> All endpoints require the `X-User-Id` header (injected by the gateway).
 
-## Modelo de datos
+## Data Model
 
 ```mermaid
 erDiagram
@@ -83,14 +83,14 @@ erDiagram
         timestamp created_at
         timestamp updated_at
     }
-    venues ||--o{ venue_reviews : tiene
+    venues ||--o{ venue_reviews : has
 ```
 
-## Lógica de reseñas
+## Review Logic
 
-Cada usuario puede dejar **una sola reseña por venue**. Si ya existe, se actualiza (upsert). El `average_rating` del venue se recalcula automáticamente con cada reseña.
+Each user can leave **only one review per venue**. If a review already exists, it is updated (upsert). The venue's `average_rating` is recalculated automatically with every review.
 
-## Configuración
+## Configuration
 
 ```properties
 server.port=8086
@@ -98,13 +98,13 @@ server.servlet.context-path=/venue
 spring.datasource.url=jdbc:postgresql://localhost:5438/yourband_venue_db
 ```
 
-## Cómo correr
+## Running locally
 
 ```bash
 mvn spring-boot:run
 ```
 
-Requiere PostgreSQL corriendo en el puerto `5438`. Podés levantarlo con:
+Requires PostgreSQL running on port `5438`. Start it with:
 
 ```bash
 docker-compose up postgres-venue -d
