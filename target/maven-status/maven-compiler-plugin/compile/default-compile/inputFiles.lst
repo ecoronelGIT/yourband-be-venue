@@ -1,0 +1,14 @@
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/response/VenueResponse.java
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/controller/VenueController.java
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/YourBandVenueApplication.java
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/response/VenueReviewResponse.java
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/controller/VenueReviewController.java
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/model/Venue.java
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/request/VenueReviewRequest.java
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/repository/VenueRepository.java
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/repository/VenueReviewRepository.java
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/service/VenueReviewService.java
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/service/VenueService.java
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/model/VenueReview.java
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/mapper/VenueMapper.java
+/Users/ezequielcoronel/Personal/yourband/yourband-be-venue/src/main/java/com/yourband/venue/request/VenueRequest.java
